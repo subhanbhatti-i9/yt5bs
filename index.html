@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT5BS — Free Video & Audio Download</title>
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: Inter, system-ui, Arial, sans-serif; }
+  body { background: #0A0F1E; color: #F8FAFC; min-height: 100vh; }
+  .glow { position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(600px 320px at 20% 0%, rgba(0,191,166,.16), transparent 60%),
+      radial-gradient(700px 380px at 85% 10%, rgba(139,92,246,.18), transparent 60%); }
+  header { position: sticky; top: 0; z-index: 5; height: 64px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 28px; background: rgba(10,15,30,.85);
+    backdrop-filter: blur(10px); border-bottom: 1px solid #1E293B; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    font-weight: 800; color: #fff; background: linear-gradient(90deg,#00BFA6,#3B82F6,#8B5CF6); }
+  .brand b { font-size: 17px; display: block; line-height: 1.1; }
+  .brand small { font-size: 10px; letter-spacing: .18em; color: #94A3B8; }
+  nav a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 500; margin: 0 14px; }
+  @media (max-width: 760px){ nav { display: none; } }
+  .grad { background: linear-gradient(90deg,#00BFA6,#3B82F6,#8B5CF6); }
+  .btn { display: inline-block; padding: 12px 22px; border: 0; border-radius: 12px; color: #fff;
+    font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 28px rgba(59,130,246,.35), 0 4px 18px rgba(139,92,246,.30); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  main { position: relative; max-width: 1120px; margin: 0 auto; padding: 84px 20px 40px; text-align: center; }
+  .pill { display: inline-block; padding: 7px 16px; border: 1px solid #23406B; border-radius: 999px;
+    background: rgba(16,27,51,.8); color: #2DD4BF; font-size: 12px; font-weight: 600; letter-spacing: .15em; }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.12; margin: 22px 0 14px; }
+  h1 .g { background: linear-gradient(90deg,#00BFA6,#3B82F6,#8B5CF6);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #94A3B8; font-size: 16px; line-height: 1.6; max-width: 620px; margin: 0 auto 36px; }
+  .card { background: #101B33; border: 1px solid #23406B; border-radius: 20px;
+    padding: 32px; max-width: 720px; margin: 0 auto; text-align: left;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .row { display: flex; gap: 10px; }
+  input { flex: 1; min-width: 0; padding: 15px 16px; border-radius: 12px; border: 1px solid #23406B;
+    background: #0A0F1E; color: #fff; font-size: 15px; outline: none; }
+  input:focus { border-color: #3B82F6; }
+  #status { display: none; margin-top: 16px; color: #94A3B8; font-size: 14px; }
+  #error { display: none; margin-top: 16px; background: rgba(127,29,29,.35); border: 1px solid #7F1D1D;
+    color: #FCA5A5; padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+  #result { display: none; margin-top: 22px; }
+  #thumb { width: 100%; border-radius: 14px; border: 1px solid #23406B; }
+  #title { font-size: 18px; font-weight: 700; margin: 14px 0 4px; }
+  #meta { color: #94A3B8; font-size: 14px; margin-bottom: 18px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opts a { text-decoration: none; color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-weight: 700; font-size: 14px; background: linear-gradient(90deg,#00BFA6,#3B82F6,#8B5CF6);
+    box-shadow: 0 8px 24px rgba(59,130,246,.30); }
+  .opts a:hover { filter: brightness(1.1); }
+  #status2 { margin-top: 14px; color: #94A3B8; font-size: 14px; }
+  .eyebrow { color: #2DD4BF; font-size: 12px; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; margin-top: 90px; }
+  h2 { font-size: clamp(26px, 4vw, 38px); margin: 12px 0 36px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; text-align: left; }
+  .fcard { background: #101B33; border: 1px solid #23406B; border-radius: 18px; padding: 28px; }
+  .fcard .icon { width: 44px; height: 44px; border-radius: 12px; background: #0A0F1E;
+    border: 1px solid #23406B; display: grid; place-items: center; font-size: 20px; margin-bottom: 16px; }
+  .fcard h3 { font-size: 18px; margin-bottom: 8px; }
+  .fcard p { color: #94A3B8; font-size: 14px; line-height: 1.6; }
+  footer { position: relative; margin-top: 90px; background: #0B1220; border-top: 1px solid #1E293B;
+    padding: 22px 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    color: #94A3B8; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <div class="brand">
+    <div class="logo">Y5</div>
+    <div><b>YT5BS</b><small>BY SUBHANBHATTI</small></div>
+  </div>
+  <nav><a href="#download">Download</a><a href="#features">Features</a></nav>
+  <a class="btn grad" href="#download">⬇ Download Free</a>
+</header>
+
+<main id="download">
+  <span class="pill">FREE · VIDEO &amp; AUDIO · NO SIGN-UP</span>
+  <h1>Paste a Link,<br><span class="g">Download the Video.</span></h1>
+  <p class="sub">Paste any YouTube link and download the video in your chosen quality, or just the audio as MP3. Completely free.</p>
+
+  <div class="card">
+    <div class="row">
+      <input id="url" type="url" placeholder="Paste YouTube link here...">
+      <button id="go" class="btn grad">Get Video</button>
+    </div>
+    <div id="status">Loading video info...</div>
+    <div id="error"></div>
+    <div id="result">
+      <img id="thumb" alt="">
+      <div id="title"></div>
+      <div id="meta"></div>
+      <div class="opts" id="opts"></div>
+      <div id="status2"></div>
+    </div>
+  </div>
+
+  <div class="eyebrow" id="features">Features</div>
+  <h2>Everything in One Place</h2>
+  <div class="features">
+    <div class="fcard"><div class="icon">🎬</div><h3>Video in Any Quality</h3>
+      <p>Best quality, 1080p, 720p, 480p or 360p — video and sound merged in one MP4 file.</p></div>
+    <div class="fcard"><div class="icon">🎵</div><h3>Audio MP3</h3>
+      <p>Only need the sound? Download clean MP3 audio from any video in one click.</p></div>
+    <div class="fcard"><div class="icon">⚡</div><h3>Free, No Sign-Up</h3>
+      <p>No account, no code, no waiting. Paste the link and your download starts.</p></div>
+  </div>
+</main>
+
+<footer>
+  <span>YT5BS · By SubhanBhatti</span>
+  <span>Only download videos you own or have permission to download.</span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmtDur(s){ if(!s) return ''; const m=Math.floor(s/60), sec=String(s%60).padStart(2,'0'); return m+':'+sec; }
+async function getInfo(){
+  const url = $('url').value.trim();
+  $('error').style.display='none'; $('result').style.display='none';
+  if(!url){ showErr('Pehle YouTube link paste karen'); return; }
+  $('go').disabled=true; $('status').style.display='block';
+  try{
+    const r = await fetch('/api/info?url='+encodeURIComponent(url));
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error||'Error');
+    $('thumb').src=d.thumbnail; $('title').textContent=d.title;
+    $('meta').textContent=[d.channel, fmtDur(d.duration)].filter(Boolean).join(' • ');
+    const opts=$('opts'); opts.innerHTML='';
+    const mk=(label,type,quality)=>{
+      const a=document.createElement('a'); a.textContent=label;
+      a.href='/api/download?url='+encodeURIComponent(url)+'&type='+type+'&quality='+quality;
+      a.onclick=()=>{ $('status2').textContent='Download tayyar ho raha hai, bari file me thoda time lagega...'; };
+      opts.appendChild(a);
+    };
+    mk('⬇ Video (Best)','video','best');
+    (d.qualities||[]).filter(q=>q<=1080).slice(0,4).forEach(q=>mk('⬇ Video '+q+'p','video',q));
+    mk('🎵 Audio MP3','audio','best');
+    $('result').style.display='block';
+  }catch(e){ showErr(e.message); }
+  $('go').disabled=false; $('status').style.display='none';
+}
+function showErr(m){ $('error').textContent=m; $('error').style.display='block'; }
+$('go').onclick=getInfo;
+$('url').addEventListener('keydown',e=>{ if(e.key==='Enter') getInfo(); });
+</script>
+</body>
+</html>
